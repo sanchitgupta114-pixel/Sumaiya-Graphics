@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#E53935">
+  <meta name="description" content="Sumaiya Graphics - Premium Printing Services. Print, Design, Create.">
+  <title>Sumaiya Graphics – Print · Design · Create</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">SG</div>
+      <div class="loader-bar">
+        <div class="loader-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DESKTOP HEADER -->
+  <header class="desktop-header" id="desktopHeader">
+    <div class="header-top">
+      <div class="container">
+        <span>📞 +91 98765 43210</span>
+        <span>✉️ info@sumaiyagraphics.com</span>
+        <div class="header-top-right">
+          <a href="#" onclick="showPage('login')">Login</a>
+          <a href="#" onclick="showPage('login')">Register</a>
+        </div>
+      </div>
+    </div>
+    <div class="header-main">
+      <div class="container">
+        <div class="logo" onclick="showPage('home')">
+          <span class="logo-sg">SG</span>
+          <div class="logo-text">
+            <span class="logo-name">Sumaiya Graphics</span>
+            <span class="logo-tagline">Print · Design · Create</span>
+          </div>
+        </div>
+        <nav class="desktop-nav">
+          <a href="#" onclick="showPage('home')">Home</a>
+          <div class="mega-menu-wrap">
+            <a href="#" class="has-mega">Products ▾</a>
+            <div class="mega-menu">
+              <div class="mega-col">
+                <h4>School Printing</h4>
+                <a href="#" onclick="showCategory('school')">ID Cards</a>
+                <a href="#" onclick="showCategory('school')">Notebooks</a>
+                <a href="#" onclick="showCategory('school')">Timetables</a>
+              </div>
+              <div class="mega-col">
+                <h4>Business Printing</h4>
+                <a href="#" onclick="showCategory('business')">Visiting Cards</a>
+                <a href="#" onclick="showCategory('business')">Letterheads</a>
+                <a href="#" onclick="showCategory('business')">Envelopes</a>
+              </div>
+              <div class="mega-col">
+                <h4>Marketing</h4>
+                <a href="#" onclick="showCategory('marketing')">Posters</a>
+                <a href="#" onclick="showCategory('marketing')">Banners</a>
+                <a href="#" onclick="showCategory('marketing')">Flyers</a>
+              </div>
+              <div class="mega-col">
+                <h4>Events & Packaging</h4>
+                <a href="#" onclick="showCategory('event')">Invitations</a>
+                <a href="#" onclick="showCategory('packaging')">Boxes</a>
+                <a href="#" onclick="showCategory('packaging')">Labels</a>
+              </div>
+            </div>
+          </div>
+          <a href="#" onclick="showPage('about')">About</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+          <a href="#" onclick="showPage('tracking')">Track Order</a>
+        </nav>
+        <div class="header-actions">
+          <div class="search-bar">
+            <input type="text" placeholder="Search products..." id="headerSearch">
+            <button onclick="doSearch()">🔍</button>
+          </div>
+          <button class="notif-btn" onclick="toggleNotif()">🔔<span class="badge">3</span></button>
+          <button class="cart-btn" onclick="showPage('cart')">🛒<span class="badge" id="cartBadge">0</span></button>
+          <button class="btn-primary" onclick="showPage('dashboard')">Dashboard</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE HEADER -->
+  <header class="mobile-header" id="mobileHeader">
+    <button class="mob-menu-btn" onclick="toggleMobMenu()">☰</button>
+    <div class="logo" onclick="showPage('home')">
+      <span class="logo-sg">SG</span>
+      <span class="logo-name">Sumaiya Graphics</span>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="icon-btn" onclick="showPage('cart')">🛒<span class="badge" id="cartBadgeMob">0</span></button>
+      <button class="icon-btn" onclick="toggleSearch()">🔍</button>
+    </div>
+  </header>
+
+  <!-- MOBILE SEARCH BAR -->
+  <div class="mob-search" id="mobSearch">
+    <input type="text" placeholder="Search products..." id="mobSearchInput">
+    <button onclick="doSearch()">Search</button>
+  </div>
+
+  <!-- MOBILE SIDE MENU -->
+  <div class="mob-overlay" id="mobOverlay" onclick="toggleMobMenu()"></div>
+  <div class="mob-menu" id="mobMenu">
+    <div class="mob-menu-header">
+      <span class="logo-sg">SG</span>
+      <button onclick="toggleMobMenu()">✕</button>
+    </div>
+    <nav>
+      <a href="#" onclick="showPage('home');toggleMobMenu()">🏠 Home</a>
+      <a href="#" onclick="showPage('products');toggleMobMenu()">🛍️ All Products</a>
+      <a href="#" onclick="showCategory('school');toggleMobMenu()">🏫 School Printing</a>
+      <a href="#" onclick="showCategory('business');toggleMobMenu()">💼 Business Printing</a>
+      <a href="#" onclick="showCategory('marketing');toggleMobMenu()">📢 Marketing</a>
+      <a href="#" onclick="showCategory('event');toggleMobMenu()">🎉 Events</a>
+      <a href="#" onclick="showPage('tracking');toggleMobMenu()">📦 Track Order</a>
+      <a href="#" onclick="showPage('dashboard');toggleMobMenu()">👤 Dashboard</a>
+      <a href="#" onclick="showPage('about');toggleMobMenu()">ℹ️ About</a>
+      <a href="#" onclick="showPage('contact');toggleMobMenu()">📞 Contact</a>
+      <a href="#" onclick="showPage('login');toggleMobMenu()">🔑 Login / Register</a>
+    </nav>
+  </div>
+
+  <!-- NOTIFICATION PANEL -->
+  <div class="notif-panel" id="notifPanel">
+    <h3>Notifications</h3>
+    <div class="notif-item"><span class="notif-dot red"></span>
+      <div><strong>Order #1042 Shipped!</strong><small>Your banner order is on the way.</small></div>
+    </div>
+    <div class="notif-item"><span class="notif-dot blue"></span>
+      <div><strong>New Offer!</strong><small>20% off on visiting cards today.</small></div>
+    </div>
+    <div class="notif-item"><span class="notif-dot pink"></span>
+      <div><strong>Design Ready</strong><small>Your custom poster is ready for review.</small></div>
+    </div>
+  </div>
+
+  <!-- PAGES WRAPPER -->
+  <main id="app">
+
+    <!-- ===== HOME PAGE ===== -->
+    <div id="page-home" class="page active">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <div class="hero-badge">🎨 Premium Quality Printing</div>
+          <h1>Print.<br><span class="accent-blue">Design.</span><br><span class="accent-pink">Create.</span></h1>
+          <p>India's most trusted printing partner for businesses, schools, and events. Fast delivery, unmatched
+            quality.</p>
+          <div class="hero-btns">
+            <button class="btn-primary btn-lg" onclick="showPage('products')">Shop Now</button>
+            <button class="btn-outline btn-lg" onclick="showPage('contact')">Get Quote</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>10K+</strong><span>Happy Clients</span></div>
+            <div><strong>500+</strong><span>Products</span></div>
+            <div><strong>24hr</strong><span>Fast Delivery</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card c1">
+            <div style="font-size:40px">🖨️</div>
+            <span>Visiting Cards</span>
+          </div>
+          <div class="hero-card c2">
+            <div style="font-size:40px">🖼️</div>
+            <span>Banners</span>
+          </div>
+          <div class="hero-card c3">
+            <div style="font-size:40px">📄</div>
+            <span>Brochures</span>
+          </div>
+          <div class="hero-card c4">
+            <div style="font-size:40px">🏷️</div>
+            <span>Labels</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES -->
+      <section class="section categories-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Browse Categories</h2>
+            <p>Everything you need, all in one place</p>
+          </div>
+          <div class="cat-grid">
+            <div class="cat-card" onclick="showCategory('school')" style="--cat-color:#00AEEF">
+              <div class="cat-icon">🏫</div>
+              <h3>School Printing</h3>
+              <p>ID cards, notebooks, timetables & more</p>
+              <span class="cat-count">12 Products</span>
+            </div>
+            <div class="cat-card" onclick="showCategory('business')" style="--cat-color:#E53935">
+              <div class="cat-icon">💼</div>
+              <h3>Business Printing</h3>
+              <p>Cards, letterheads, envelopes & more</p>
+              <span class="cat-count">18 Products</span>
+            </div>
+            <div class="cat-card" onclick="showCategory('marketing')" style="--cat-color:#EC008C">
+              <div class="cat-icon">📢</div>
+              <h3>Marketing Materials</h3>
+              <p>Posters, banners, flyers & brochures</p>
+              <span class="cat-count">24 Products</span>
+            </div>
+            <div class="cat-card" onclick="showCategory('event')" style="--cat-color:#FFD100">
+              <div class="cat-icon">🎉</div>
+              <h3>Event Printing</h3>
+              <p>Invitations, backdrops & stationery</p>
+              <span class="cat-count">15 Products</span>
+            </div>
+            <div class="cat-card" onclick="showCategory('packaging')" style="--cat-color:#4CAF50">
+              <div class="cat-icon">📦</div>
+              <h3>Packaging</h3>
+              <p>Custom boxes, labels & wrapping</p>
+              <span class="cat-count">10 Products</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED PRODUCTS -->
+      <section class="section" style="background:#f8f8f8">
+        <div class="container">
+          <div class="section-header">
+            <h2>Featured Products</h2>
+            <button class="btn-link" onclick="showPage('products')">View All →</button>
+          </div>
+          <div class="product-grid" id="featuredProducts"></div>
+        </div>
+      </section>
+
+      <!-- WHY CHOOSE US -->
+      <section class="section why-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>Why Choose Sumaiya Graphics?</h2>
+            <p>We deliver excellence in every print</p>
+          </div>
+          <div class="why-grid">
+            <div class="why-card">
+              <div class="why-icon" style="background:#E53935">⚡</div>
+              <h3>Fast Turnaround</h3>
+              <p>Get your prints in 24–48 hours with express delivery options available.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon" style="background:#00AEEF">🎨</div>
+              <h3>Premium Quality</h3>
+              <p>State-of-the-art printing technology for vibrant, sharp, and durable prints.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon" style="background:#EC008C">💰</div>
+              <h3>Best Prices</h3>
+              <p>Competitive pricing with special agent rates and bulk order discounts.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon" style="background:#FFD100">📞</div>
+              <h3>24/7 Support</h3>
+              <p>Our team is always ready to help via WhatsApp, call, or email.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon" style="background:#4CAF50">🔒</div>
+              <h3>Secure Payments</h3>
+              <p>Safe and easy payment via UPI, cards, and net banking.</p>
+            </div>
+            <div class="why-card">
+              <div class="why-icon" style="background:#9C27B0">📦</div>
+              <h3>Safe Packaging</h3>
+              <p>Every order is carefully packed to ensure it arrives in perfect condition.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="section testimonials-section">
+        <div class="container">
+          <div class="section-header">
+            <h2>What Our Customers Say</h2>
+          </div>
+          <div class="testimonial-slider">
+            <div class="testimonial-track" id="testimonialTrack">
+              <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Amazing quality visiting cards! The print was sharp and colors were vibrant. Delivered in just 2
+                  days."</p>
+                <div class="reviewer">
+                  <div class="avatar" style="background:#E53935">R</div>
+                  <div><strong>Ravi Kumar</strong><small>Business Owner, Delhi</small></div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Best printing service in town! Got our school ID cards done perfectly. Very professional team."</p>
+                <div class="reviewer">
+                  <div class="avatar" style="background:#00AEEF">S</div>
+                  <div><strong>Sana Sheikh</strong><small>School Principal, Mumbai</small></div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"The banner quality exceeded my expectations. Used them for 3 events now. Always on time!"</p>
+                <div class="reviewer">
+                  <div class="avatar" style="background:#EC008C">A</div>
+                  <div><strong>Arjun Mehta</strong><small>Event Manager, Bangalore</small></div>
+                </div>
+              </div>
+              <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"As a reseller agent, the agent pricing is fantastic. Great margins and top quality. Highly
+                  recommend!"</p>
+                <div class="reviewer">
+                  <div class="avatar" style="background:#FFD100">P</div>
+                  <div><strong>Priya Patel</strong><small>Print Reseller, Ahmedabad</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="testimonial-dots" id="testimonialDots"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA BANNER -->
+      <section class="cta-section">
+        <div class="container">
+          <h2>Ready to Print Something Amazing?</h2>
+          <p>Join 10,000+ happy customers and get your prints delivered fast.</p>
+          <div class="cta-btns">
+            <button class="btn-white" onclick="showPage('products')">Browse Products</button>
+            <a href="https://wa.me/919876543210" class="btn-whatsapp">💬 WhatsApp Us</a>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /home -->
+
+    <!-- ===== PRODUCTS PAGE ===== -->
+    <div id="page-products" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1>All Products</h1>
+          <p>Browse our complete collection</p>
+        </div>
+      </div>
+      <div class="container" style="padding:20px 16px">
+        <div class="products-layout">
+          <aside class="filters-sidebar" id="filtersSidebar">
+            <h3>Filters</h3>
+            <div class="filter-group">
+              <label>Category</label>
+              <select id="filterCategory" onchange="applyFilters()">
+                <option value="">All Categories</option>
+                <option value="school">School Printing</option>
+                <option value="business">Business Printing</option>
+                <option value="marketing">Marketing Materials</option>
+                <option value="event">Event Printing</option>
+                <option value="packaging">Packaging</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Max Price (₹)</label>
+              <input type="range" min="100" max="5000" value="5000" id="filterPrice"
+                oninput="updatePriceLabel(this.value);applyFilters()">
+              <span id="priceLabel">₹5000</span>
+            </div>
+            <button class="btn-primary" style="width:100%;margin-top:12px" onclick="resetFilters()">Reset
+              Filters</button>
+          </aside>
+          <div class="products-main">
+            <div class="products-toolbar">
+              <div class="search-wrap">
+                <input type="text" placeholder="Search products..." id="productSearch" oninput="applyFilters()">
+                <span>🔍</span>
+              </div>
+              <button class="filter-toggle-btn" onclick="toggleFilters()">⚙️ Filters</button>
+            </div>
+            <div class="product-grid" id="allProductsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CATEGORY PAGE ===== -->
+    <div id="page-category" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1 id="catPageTitle">Category</h1>
+          <p id="catPageDesc">Products in this category</p>
+        </div>
+      </div>
+      <div class="container" style="padding:20px 16px">
+        <div class="product-grid" id="categoryProductGrid"></div>
+      </div>
+    </div>
+
+    <!-- ===== PRODUCT DETAIL PAGE ===== -->
+    <div id="page-product-detail" class="page">
+      <div class="container" style="padding:20px 16px">
+        <button class="back-btn" onclick="history.back(); showPage('products')">← Back</button>
+        <div class="product-detail-layout">
+          <div class="product-gallery">
+            <div class="main-img" id="mainProductImg"></div>
+            <div class="thumb-row" id="thumbRow"></div>
+          </div>
+          <div class="product-info">
+            <div class="product-badge" id="productBadge">School</div>
+            <h1 id="detailName"></h1>
+            <p id="detailDesc"></p>
+            <div class="price-box">
+              <div class="price-row">
+                <span class="price-label">User Price:</span>
+                <span class="price-val red" id="detailUserPrice"></span>
+              </div>
+              <div class="price-row">
+                <span class="price-label">Agent Price:</span>
+                <span class="price-val blue" id="detailAgentPrice"></span>
+              </div>
+            </div>
+            <div class="qty-row">
+              <label>Quantity:</label>
+              <div class="qty-control">
+                <button onclick="changeQty(-1)">−</button>
+                <span id="qtyDisplay">1</span>
+                <button onclick="changeQty(1)">+</button>
+              </div>
+            </div>
+            <div class="total-calc">
+              <span>Subtotal:</span><strong id="subtotalDisplay">₹0</strong>
+              <span>GST (18%):</span><strong id="gstDisplay">₹0</strong>
+              <span class="total-final">Total:</span><strong class="total-final" id="totalDisplay">₹0</strong>
+            </div>
+            <div class="upload-section">
+              <label>Upload Your Design (PDF/JPG/PNG)</label>
+              <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+                <span id="uploadLabel">📁 Click to upload or drag & drop</span>
+                <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" onchange="handleFileUpload(this)"
+                  style="display:none">
+              </div>
+            </div>
+            <div class="product-actions">
+              <button class="btn-primary btn-lg" onclick="addToCart()">🛒 Add to Cart</button>
+              <button class="btn-outline btn-lg" onclick="buyNow()">⚡ Buy Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CART PAGE ===== -->
+    <div id="page-cart" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1>🛒 Your Cart</h1>
+        </div>
+      </div>
+      <div class="container" style="padding:20px 16px">
+        <div class="cart-layout">
+          <div class="cart-items" id="cartItemsList"></div>
+          <div class="cart-summary" id="cartSummaryBox">
+            <h3>Order Summary</h3>
+            <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">₹0</span></div>
+            <div class="summary-row"><span>GST (18%)</span><span id="sumGST">₹0</span></div>
+            <div class="summary-row"><span>Delivery</span><span>₹50</span></div>
+            <div class="summary-row total"><span>Total</span><span id="sumTotal">₹0</span></div>
+            <button class="btn-primary" style="width:100%;margin-top:16px" onclick="showPage('checkout')">Proceed to
+              Checkout →</button>
+            <button class="btn-outline" style="width:100%;margin-top:8px" onclick="showPage('products')">Continue
+              Shopping</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CHECKOUT PAGE ===== -->
+    <div id="page-checkout" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1>Checkout</h1>
+        </div>
+      </div>
+      <div class="container" style="padding:20px 16px">
+        <div class="checkout-layout">
+          <div class="checkout-form-wrap">
+            <div class="form-card">
+              <h3>📍 Delivery Address</h3>
+              <div class="form-grid">
+                <input type="text" placeholder="Full Name" class="form-input">
+                <input type="tel" placeholder="Phone Number" class="form-input">
+                <input type="text" placeholder="Address Line 1" class="form-input full">
+                <input type="text" placeholder="City" class="form-input">
+                <input type="text" placeholder="State" class="form-input">
+                <input type="text" placeholder="Pincode" class="form-input">
+              </div>
+            </div>
+            <div class="form-card">
+              <h3>💳 Payment Method</h3>
+              <div class="payment-options">
+                <label class="pay-option">
+                  <input type="radio" name="payment" value="upi" checked>
+                  <div class="pay-box"><span>📱</span>
+                    <div><strong>UPI Payment</strong><small>GPay, PhonePe, Paytm</small></div>
+                  </div>
+                </label>
+                <label class="pay-option">
+                  <input type="radio" name="payment" value="card">
+                  <div class="pay-box"><span>💳</span>
+                    <div><strong>Credit/Debit Card</strong><small>Visa, Mastercard, RuPay</small></div>
+                  </div>
+                </label>
+                <label class="pay-option">
+                  <input type="radio" name="payment" value="cod">
+                  <div class="pay-box"><span>💵</span>
+                    <div><strong>Cash on Delivery</strong><small>Pay when delivered</small></div>
+                  </div>
+                </label>
+              </div>
+            </div>
+            <button class="btn-primary btn-lg" style="width:100%" onclick="placeOrder()">🎉 Place Order</button>
+          </div>
+          <div class="checkout-summary">
+            <div class="form-card">
+              <h3>Order Summary</h3>
+              <div id="checkoutItems"></div>
+              <div class="summary-row"><span>Subtotal</span><span id="coSubtotal">₹0</span></div>
+              <div class="summary-row"><span>GST</span><span id="coGST">₹0</span></div>
+              <div class="summary-row"><span>Delivery</span><span>₹50</span></div>
+              <div class="summary-row total"><span>Total</span><span id="coTotal">₹0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ORDER SUCCESS ===== -->
+    <div id="page-order-success" class="page">
+      <div class="success-page">
+        <div class="success-icon">✅</div>
+        <h2>Order Placed Successfully!</h2>
+        <p>Your order <strong id="successOrderId">#SG1042</strong> has been placed and is being processed.</p>
+        <div class="success-steps">
+          <div class="step active">📋 Confirmed</div>
+          <div class="step-line"></div>
+          <div class="step">🖨️ Printing</div>
+          <div class="step-line"></div>
+          <div class="step">🚚 Shipped</div>
+          <div class="step-line"></div>
+          <div class="step">📦 Delivered</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:24px">
+          <button class="btn-primary" onclick="showPage('tracking')">Track Order</button>
+          <button class="btn-outline" onclick="showPage('home')">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== TRACKING PAGE ===== -->
+    <div id="page-tracking" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1>📦 Track Your Order</h1>
+        </div>
+      </div>
+      <div class="container" style="padding:20px 16px;max-width:600px">
+        <div class="form-card">
+          <h3>Enter Order ID</h3>
+          <div style="display:flex;gap:8px">
+            <input type="text" placeholder="e.g. SG1042" class="form-input" id="trackingInput" style="flex:1">
+            <button class="btn-primary" onclick="trackOrder()">Track</button>
+          </div>
+        </div>
+        <div class="tracking-result" id="trackingResult" style="display:none">
+          <div class="form-card">
+            <h3>Order <span id="trackedOrderId"></span></h3>
+            <p id="trackingProduct" style="color:#666;margin-bottom:16px"></p>
+            <div class="tracking-timeline">
+              <div class="track-step done">
+                <div class="track-dot">✓</div>
+                <div><strong>Order Confirmed</strong><small>Apr 10, 2026 – 10:30 AM</small></div>
+              </div>
+              <div class="track-step done">
+                <div class="track-dot">✓</div>
+                <div><strong>Printing in Progress</strong><small>Apr 11, 2026 – 9:00 AM</small></div>
+              </div>
+              <div class="track-step active">
+                <div class="track-dot">●</div>
+                <div><strong>Shipped</strong><small>Apr 12, 2026 – 3:00 PM</small></div>
+              </div>
+              <div class="track-step">
+                <div class="track-dot">○</div>
+                <div><strong>Out for Delivery</strong><small>Expected Apr 14, 2026</small></div>
+              </div>
+              <div class="track-step">
+                <div class="track-dot">○</div>
+                <div><strong>Delivered</strong><small>Pending</small></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== USER DASHBOARD ===== -->
+    <div id="page-dashboard" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1>👤 My Dashboard</h1>
+        </div>
+      </div>
+      <div class="container" style="padding:20px 16px">
+        <div class="dashboard-tabs">
+          <button class="tab-btn active" onclick="switchTab('orders')">My Orders</button>
+          <button class="tab-btn" onclick="switchTab('profile')">Profile</button>
+          <button class="tab-btn" onclick="switchTab('address')">Address</button>
+          <button class="tab-btn" onclick="switchTab('agent')">Agent Panel</button>
+        </div>
+        <!-- My Orders -->
+        <div class="tab-content active" id="tab-orders">
+          <div class="orders-list">
+            <div class="order-card">
+              <div class="order-header">
+                <strong>#SG1042</strong>
+                <span class="order-status shipped">Shipped</span>
+              </div>
+              <div class="order-body">
+                <p>Visiting Cards × 500</p>
+                <p>Total: ₹590 (incl. GST)</p>
+                <p>Placed: Apr 10, 2026</p>
+              </div>
+              <div class="order-actions">
+                <button class="btn-outline btn-sm" onclick="showPage('tracking')">Track</button>
+                <button class="btn-outline btn-sm" onclick="downloadInvoice()">Invoice</button>
+              </div>
+            </div>
+            <div class="order-card">
+              <div class="order-header">
+                <strong>#SG1039</strong>
+                <span class="order-status delivered">Delivered</span>
+              </div>
+              <div class="order-body">
+                <p>School ID Cards × 100</p>
+                <p>Total: ₹1180 (incl. GST)</p>
+                <p>Placed: Apr 5, 2026</p>
+              </div>
+              <div class="order-actions">
+                <button class="btn-outline btn-sm" onclick="showPage('tracking')">Track</button>
+                <button class="btn-outline btn-sm" onclick="downloadInvoice()">Invoice</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Profile -->
+        <div class="tab-content" id="tab-profile">
+          <div class="form-card">
+            <h3>Personal Information</h3>
+            <div class="form-grid">
+              <input type="text" class="form-input" value="Sumaiya Khan" placeholder="Full Name">
+              <input type="email" class="form-input" value="sumaiya@email.com" placeholder="Email">
+              <input type="tel" class="form-input" value="+91 98765 43210" placeholder="Phone">
+              <input type="text" class="form-input" value="Delhi" placeholder="City">
+            </div>
+            <button class="btn-primary" style="margin-top:16px">Update Profile</button>
+          </div>
+        </div>
+        <!-- Address -->
+        <div class="tab-content" id="tab-address">
+          <div class="form-card">
+            <h3>Saved Addresses</h3>
+            <div class="address-card">
+              <div><strong>Home</strong><span class="badge-green">Default</span></div>
+              <p>123 Print Street, Karol Bagh, New Delhi – 110005</p>
+              <div style="display:flex;gap:8px;margin-top:8px">
+                <button class="btn-outline btn-sm">Edit</button>
+                <button class="btn-outline btn-sm">Delete</button>
+              </div>
+            </div>
+            <button class="btn-primary" style="margin-top:16px">+ Add New Address</button>
+          </div>
+        </div>
+        <!-- Agent Panel -->
+        <div class="tab-content" id="tab-agent">
+          <div class="agent-stats">
+            <div class="stat-card">
+              <div class="stat-val" style="color:#E53935">₹12,450</div>
+              <div class="stat-label">Total Earnings</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" style="color:#00AEEF">48</div>
+              <div class="stat-label">Total Orders</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" style="color:#EC008C">₹3,200</div>
+              <div class="stat-label">This Month</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-val" style="color:#FFD100">12</div>
+              <div class="stat-label">Referrals</div>
+            </div>
+          </div>
+          <div class="form-card" style="margin-top:16px">
+            <h3>Your Referral Link</h3>
+            <div style="display:flex;gap:8px">
+              <input type="text" class="form-input" value="sumaiyagraphics.com/ref/agent123" readonly style="flex:1">
+              <button class="btn-primary" onclick="copyReferral()">Copy</button>
+            </div>
+          </div>
+          <div class="form-card" style="margin-top:16px">
+            <h3>Withdraw Earnings</h3>
+            <input type="number" class="form-input" placeholder="Enter amount to withdraw" style="margin-bottom:12px">
+            <button class="btn-primary">Request Withdrawal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ABOUT PAGE ===== -->
+    <div id="page-about" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1>About Sumaiya Graphics</h1>
+        </div>
+      </div>
+      <div class="container" style="padding:20px 16px">
+        <div class="about-layout">
+          <div class="about-content">
+            <h2>India's Trusted Printing Partner Since 2015</h2>
+            <p>Sumaiya Graphics was founded with a simple mission: to provide high-quality printing services at
+              affordable prices for every Indian business, school, and individual.</p>
+            <p>With state-of-the-art printing technology and a passionate team of designers and printers, we deliver
+              excellence in every single print — from a simple visiting card to a massive event banner.</p>
+            <h3 style="margin-top:24px">Our Services</h3>
+            <ul class="services-list">
+              <li>🖨️ Offset Printing</li>
+              <li>💻 Digital Printing</li>
+              <li>🎨 Graphic Design</li>
+              <li>📦 Custom Packaging</li>
+              <li>🖼️ Large Format Printing</li>
+              <li>🏷️ Label & Sticker Printing</li>
+            </ul>
+            <div class="about-stats">
+              <div><strong>10+</strong><span>Years Experience</span></div>
+              <div><strong>10K+</strong><span>Happy Clients</span></div>
+              <div><strong>500+</strong><span>Products</span></div>
+              <div><strong>50+</strong><span>Team Members</span></div>
+            </div>
+          </div>
+          <div class="about-visual">
+            <div class="about-img-box">
+              <div style="font-size:80px;text-align:center;padding:40px">🖨️</div>
+              <div style="font-size:24px;text-align:center;font-weight:700;color:#E53935">Premium Quality Prints</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CONTACT PAGE ===== -->
+    <div id="page-contact" class="page">
+      <div class="page-header">
+        <div class="container">
+          <h1>Contact Us</h1>
+        </div>
+      </div>
+      <div class="container" style="padding:20px 16px">
+        <div class="contact-layout">
+          <div class="contact-form-wrap">
+            <div class="form-card">
+              <h3>Send a Message</h3>
+              <input type="text" class="form-input" placeholder="Your Name" style="margin-bottom:12px">
+              <input type="email" class="form-input" placeholder="Email Address" style="margin-bottom:12px">
+              <input type="tel" class="form-input" placeholder="Phone Number" style="margin-bottom:12px">
+              <textarea class="form-input" placeholder="Your message..." rows="4"
+                style="margin-bottom:12px;resize:vertical"></textarea>
+              <button class="btn-primary" style="width:100%">Send Message</button>
+            </div>
+          </div>
+          <div class="contact-info-wrap">
+            <div class="contact-info-card">
+              <h3>Get in Touch</h3>
+              <div class="contact-item"><span>📍</span>
+                <div><strong>Address</strong>
+                  <p>123 Print Street, Karol Bagh, New Delhi – 110005</p>
+                </div>
+              </div>
+              <div class="contact-item"><span>📞</span>
+                <div><strong>Phone</strong>
+                  <p>+91 98765 43210</p>
+                </div>
+              </div>
+              <div class="contact-item"><span>✉️</span>
+                <div><strong>Email</strong>
+                  <p>info@sumaiyagraphics.com</p>
+                </div>
+              </div>
+              <div class="contact-item"><span>🕒</span>
+                <div><strong>Hours</strong>
+                  <p>Mon–Sat: 9 AM – 7 PM</p>
+                </div>
+              </div>
+              <a href="https://wa.me/919876543210" class="btn-whatsapp"
+                style="margin-top:16px;display:block;text-align:center">💬 Chat on WhatsApp</a>
+            </div>
+            <div class="map-placeholder">
+              <div style="font-size:40px;text-align:center;padding:40px 20px">🗺️</div>
+              <p style="text-align:center;color:#666">Karol Bagh, New Delhi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== LOGIN PAGE ===== -->
+    <div id="page-login" class="page">
+      <div class="login-wrap">
+        <div class="login-card">
+          <div class="login-logo"><span class="logo-sg" style="font-size:28px">SG</span>
+            <h2>Sumaiya Graphics</h2>
+          </div>
+          <div class="login-tabs">
+            <button class="tab-btn active" id="loginTabBtn" onclick="switchLoginTab('login')">Login</button>
+            <button class="tab-btn" id="signupTabBtn" onclick="switchLoginTab('signup')">Sign Up</button>
+          </div>
+          <!-- Login Form -->
+          <div id="loginForm">
+            <input type="tel" class="form-input" placeholder="Mobile Number" style="margin-bottom:12px"
+              id="loginMobile">
+            <button class="btn-primary" style="width:100%;margin-bottom:12px" onclick="sendOTP()">Send OTP</button>
+            <div id="otpSection" style="display:none">
+              <input type="text" class="form-input" placeholder="Enter OTP" style="margin-bottom:12px" id="otpInput">
+              <button class="btn-primary" style="width:100%" onclick="verifyOTP()">Verify & Login</button>
+            </div>
+          </div>
+          <!-- Signup Form -->
+          <div id="signupForm" style="display:none">
+            <input type="text" class="form-input" placeholder="Full Name" style="margin-bottom:12px">
+            <input type="email" class="form-input" placeholder="Email Address" style="margin-bottom:12px">
+            <input type="tel" class="form-input" placeholder="Mobile Number" style="margin-bottom:12px">
+            <select class="form-input" style="margin-bottom:12px">
+              <option value="user">User</option>
+              <option value="agent">Agent / Reseller</option>
+            </select>
+            <button class="btn-primary" style="width:100%" onclick="doSignup()">Create Account</button>
+          </div>
+          <p style="text-align:center;margin-top:16px;color:#666;font-size:13px">By continuing, you agree to our Terms &
+            Privacy Policy</p>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /app -->
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo" style="margin-bottom:12px">
+            <span class="logo-sg">SG</span>
+            <div class="logo-text">
+              <span class="logo-name" style="color:#fff">Sumaiya Graphics</span>
+              <span class="logo-tagline" style="color:#aaa">Print · Design · Create</span>
+            </div>
+          </div>
+          <p>India's trusted printing partner delivering premium quality prints for every need.</p>
+          <div class="social-links">
+            <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">▶️</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <a href="#" onclick="showPage('home')">Home</a>
+          <a href="#" onclick="showPage('products')">Products</a>
+          <a href="#" onclick="showPage('about')">About Us</a>
+          <a href="#" onclick="showPage('contact')">Contact</a>
+          <a href="#" onclick="showPage('tracking')">Track Order</a>
+        </div>
+        <div class="footer-links">
+          <h4>Categories</h4>
+          <a href="#" onclick="showCategory('school')">School Printing</a>
+          <a href="#" onclick="showCategory('business')">Business Printing</a>
+          <a href="#" onclick="showCategory('marketing')">Marketing</a>
+          <a href="#" onclick="showCategory('event')">Events</a>
+          <a href="#" onclick="showCategory('packaging')">Packaging</a>
+        </div>
+        <div class="footer-links">
+          <h4>Contact</h4>
+          <p>📍 Karol Bagh, New Delhi</p>
+          <p>📞 +91 98765 43210</p>
+          <p>✉️ info@sumaiyagraphics.com</p>
+          <a href="https://wa.me/919876543210" class="btn-whatsapp" style="margin-top:12px;display:inline-block">💬
+            WhatsApp</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Sumaiya Graphics. All rights reserved.</p>
+        <p>Made with ❤️ in India</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE BOTTOM NAV -->
+  <nav class="mob-bottom-nav">
+    <button onclick="showPage('home')" class="nav-item active" id="nav-home">
+      <span>🏠</span><small>Home</small>
+    </button>
+    <button onclick="showPage('products')" class="nav-item" id="nav-products">
+      <span>🛍️</span><small>Products</small>
+    </button>
+    <button onclick="showPage('cart')" class="nav-item" id="nav-cart">
+      <span style="position:relative">🛒<span class="badge" id="cartBadgeMob2"
+          style="position:absolute;top:-4px;right:-4px">0</span></span><small>Cart</small>
+    </button>
+    <button onclick="showPage('tracking')" class="nav-item" id="nav-tracking">
+      <span>📦</span><small>Track</small>
+    </button>
+    <button onclick="showPage('dashboard')" class="nav-item" id="nav-dashboard">
+      <span>👤</span><small>Account</small>
+    </button>
+  </nav>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/919876543210" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
